@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel de Estudos - PRF / PC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background: #1f2937;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+    nav {
+      display: flex;
+      background: #111827;
+    }
+    nav button {
+      flex: 1;
+      padding: 12px;
+      background: none;
+      border: none;
+      color: white;
+      cursor: pointer;
+    }
+    nav button:hover {
+      background: #374151;
+    }
+    section {
+      display: none;
+      padding: 20px;
+    }
+    section.active {
+      display: block;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 8px;
+      margin: 6px 0;
+      box-sizing: border-box;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+    table, th, td {
+      border: 1px solid #ccc;
+    }
+    th, td {
+      padding: 8px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Painel de Estudos</h1>
+  <p>PRF / PC-AP • 3h por dia</p>
+</header>
+
+<nav>
+  <button onclick="showTab('diario')">Planejamento Diário</button>
+  <button onclick="showTab('assuntos')">Assuntos</button>
+  <button onclick="showTab('revisoes')">Revisões</button>
+  <button onclick="showTab('questoes')">Questões</button>
+</nav>
+
+<section id="diario" class="active">
+  <h2>📅 Planejamento Diário</h2>
+  <input type="date">
+  <input type="text" placeholder="Conteúdo novo do dia">
+  <input type="text" placeholder="Revisões do dia">
+  <input type="text" placeholder="Questões do dia">
+  <input type="text" placeholder="Tempo estudado (ex: 3h)">
+</section>
+
+<section id="assuntos">
+  <h2>📘 Controle de Assuntos</h2>
+  <input type="text" placeholder="Disciplina">
+  <input type="text" placeholder="Assunto">
+  <input type="date">
+</section>
+
+<section id="revisoes">
+  <h2>🔁 Revisões (1 / 10 / 15 / 30 dias)</h2>
+  <table>
+    <tr>
+      <th>Assunto</th>
+      <th>1 dia</th>
+      <th>10 dias</th>
+      <th>15 dias</th>
+      <th>30 dias</th>
+    </tr>
+    <tr>
+      <td><input type="text"></td>
+      <td><input type="checkbox"></td>
+      <td><input type="checkbox"></td>
+      <td><input type="checkbox"></td>
+      <td><input type="checkbox"></td>
+    </tr>
+  </table>
+</section>
+
+<section id="questoes">
+  <h2>📝 Questões</h2>
+  <input type="text" placeholder="Assunto">
+  <input type="number" placeholder="Quantidade de questões">
+  <input type="text" placeholder="Acertos / Erros">
+  <textarea placeholder="Observações (erros, pegadinhas, dúvidas)"></textarea>
+</section>
+
+<script>
+  function showTab(id) {
+    document.querySelectorAll("section").forEach(section => {
+      section.classList.remove("active");
+    });
+    document.getElementById(id).classList.add("active");
+  }
+</script>
+
+</body>
+</html>
